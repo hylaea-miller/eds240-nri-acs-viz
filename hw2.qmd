@@ -1,0 +1,131 @@
+---
+title: "Visualizing FEMA NRI Data"
+format: html
+author: Hylaea Miller
+date: 01-27-2026
+editor: 
+  markdown: 
+    wrap: 72
+message: false
+warning: false
+---
+
+```{r}
+# Import packages
+library(tidyverse)
+library(here)
+library(scales)
+library(tmap)
+```
+
+```{r}
+data <- read_csv(here("data/National_Risk_Index_Counties_807384124455672111.csv")) %>% 
+  janitor::clean_names()
+```
+
+## Data wrangling
+
+```{r}
+data_clean <- data %>%
+  # Remove territories by filtering to only state FIPS codes 01-56
+  filter(as.numeric(state_fips_code) <= 56, 
+         state_fips_code != "11") %>%
+  # Group by state to get state-level summaries
+  group_by(state_name) %>%
+  summarize(
+    mean_risk_score = mean(national_risk_index_score_composite, na.rm = TRUE),
+    n_counties = n()
+  ) %>%
+  # Reorder states by median risk score
+  arrange(mean_risk_score) %>% 
+  mutate(state_name = factor(state_name, levels = state_name))
+```
+
+## Build visualization
+
+Create a data viz that helps to answer the question, How do FEMA
+National Risk Index scores for counties in California compare to those
+in other states?
+
+```{r}
+#| fig-height: 8
+#| fig-width: 10
+#| fig-alt: "Horizontal lollipop plot showing mean FEMA National Risk Index scores for all 50 U.S. states, ranked from lowest to highest. California is highlighted in red and ranks third highest with a score of approximately 88.72. Delaware has the highest score around, while North Dakota has the lowest."
+#| fig-cap: "Lollipop plot of FEMA risk scores by state, ranked low to high, with California highlighted."
+
+ggplot(data_clean, aes(mean_risk_score, state_name, color = state_name)) +
+  geom_point() +
+  geom_linerange(aes(xmin = 0, xmax = mean_risk_score)) +
+  scale_color_manual(values = c("firebrick")) +
+  gghighlight::gghighlight(state_name == "California", use_direct_label = FALSE) +
+  geom_text(aes(label = round(mean_risk_score, 2)), hjust = -0.3) +
+  labs(
+    title = "Mean FEMA Risk Score by State",
+    subtitle = "California ranks 3rd highest among all U.S. states",
+    x = "Mean National Risk Index Score",
+    y = NULL,
+    caption = "Data Source: FEMA National Risk Index (2025 Release)"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(hjust = 0.5, color = "#686868", size = 20,
+                              margin = margin(t = 10, r = 0, b = 15, l = 0)),
+    plot.subtitle = element_text(hjust = 0.5, color = "#404245", size = 11),
+    plot.margin = margin(t = 10, r = 40, b = 10, l = 40),
+    legend.position = "none"
+  )
+
+
+```
+
+**Questions:**
+
+**1. What are your variables of interest and what kinds of data
+(e.g.numeric, categorical, ordered, etc.) ?**
+
+-   State Name (categorical/nominal): The name of each US state
+
+-   National Risk Index - Score - Composite (numeric/continuous): The
+    composite risk score for each county, ranging from 0-100
+
+**2. How did you decide which type of graphic form was best suited for
+answering the question? What alternative graphic forms could you have
+used instead? Why did you settle on this particular graphic form?**
+
+I chose a horizontal version of the lollipop plot for the state
+comparison because it allows us to show the relationship between a
+numeric and a categorical variable, and the horizontal version allows us
+to read labels more easily, since there are multiple states.
+
+I considered alternative graphic forms like a box plot or density
+ridges, which would show distribution within states but make it harder
+to identify all 50 states, though they would make more precise value
+comparison by slightly showing distributions.
+
+I settled on the lollipop plot because it provided the space to showcase
+all 50 state indices and highlight California's state position to answer
+the specific question by showing where California ranks among all
+states, as well as looking cleaner than the others I tried.
+
+**3.Summarize your main finding in no more than two sentences.**
+
+California's counties have a median National Risk Index score that
+places the state as the third highest nationally. While California is
+often perceived as high-risk due to earthquakes and wildfires, the
+composite risk index shows Delaware and New Jersey have the highest
+index values, while North Dakota has the lowest score.
+
+**4. What modifications did you make to this visualization to make it
+more easily readable?**
+
+I reordered states by median risk score (ascending) to create a ranking
+that makes it easier to read and identify values, highlighted California
+state value to draw attention to the comparison, changed the default
+theme of ggplot to make the background clearer, and adjusted the size
+and margin of the title.
+
+**5. Is there anything you wanted to implement, but didn’t know how? If
+so, please describe.**
+
+I would have liked to make the plot interactive, so we could see exact
+values when hovering over points.
