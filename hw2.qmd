@@ -19,6 +19,7 @@ library(tmap)
 ```
 
 ```{r}
+# Read data
 data <- read_csv(here("data/National_Risk_Index_Counties_807384124455672111.csv")) %>% 
   janitor::clean_names()
 ```
@@ -48,7 +49,7 @@ National Risk Index scores for counties in California compare to those
 in other states?
 
 ```{r}
-#| fig-height: 8
+#| fig-height: 9
 #| fig-width: 10
 #| fig-alt: "Horizontal lollipop plot showing mean FEMA National Risk Index scores for all 50 U.S. states, ranked from lowest to highest. California is highlighted in red and ranks third highest with a score of approximately 88.72. Delaware has the highest score around, while North Dakota has the lowest."
 #| fig-cap: "Lollipop plot of FEMA risk scores by state, ranked low to high, with California highlighted."
