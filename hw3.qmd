@@ -107,7 +107,7 @@ clean_data <- ca_risk %>%
 ## Visualization
 
 ```{r}
-#| fig-alt: "Heatmap showing climate risk exposure percentages across eight racial/ethnic groups in California. Asian, Black or African American, and Some Other Race populations show the highest percentages in Very High risk counties, while White and Two or More Races show lower exposure to Very High risk."
+#| fig-alt: "Heatmap showing climate risk exposure percentages across eight racial/ethnic groups in California. Asian and Black or African American show the highest percentages in Very High risk counties, while White and Native Hawaiian and Other Pacific Islander show lower exposure to Very High risk."
 clean_data %>%
   ggplot(aes(x = national_risk_index_rating_composite, 
              y = race_ethnicity, 

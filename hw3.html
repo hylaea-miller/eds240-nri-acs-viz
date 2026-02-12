@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Hylaea Miller">
-<meta name="dcterms.date" content="2026-01-27">
+<meta name="dcterms.date" content="2026-02-11">
 
 <title>Visualizing FEMA NRI x ACS Data</title>
 <style>
@@ -101,7 +101,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">January 27, 2026</p>
+      <p class="date">February 11, 2026</p>
     </div>
   </div>
   
@@ -218,20 +218,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Very High"</span>, <span class="st">"Relatively High"</span>, <span class="st">"Relatively Moderate"</span>,  <span class="st">"Relatively Low"</span>, <span class="st">"Very Low"</span>),</span>
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="st">"Risk Rating"</span></span>
 <span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Percentage of Each Racial/Ethnic Group Living in Climate Risk Areas in California"</span>, </span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Percentage of Each Racial/Ethnic Group Living in Climate </span><span class="sc">\n</span><span class="st"> Risk Areas in California"</span>, </span>
 <span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, </span>
 <span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="cn">NULL</span>,</span>
 <span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Data: FEMA National Risk Index (2023 Release) &amp; American Community Survey (2023)"</span>,</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Asian, Black, and Some Other Race populations show highest exposure to Very High risk areas"</span>) <span class="sc">+</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Asian, Black, and Some Other Race populations show highest </span><span class="sc">\n</span><span class="st"> exposure to Very High risk areas"</span>) <span class="sc">+</span></span>
 <span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="fl">0.4</span>,</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="fl">0.5</span>,</span>
 <span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>                              <span class="at">margin =</span> <span class="fu">margin</span>(<span class="at">t =</span> <span class="dv">10</span>, <span class="at">r =</span> <span class="dv">0</span>, <span class="at">b =</span> <span class="dv">15</span>, <span class="at">l =</span> <span class="dv">0</span>)),</span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="fl">0.2</span>, <span class="at">color =</span> <span class="st">"#686868"</span>, <span class="at">size =</span> <span class="dv">11</span>), </span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">color =</span> <span class="st">"#686868"</span>, <span class="at">size =</span> <span class="dv">11</span>), </span>
 <span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.text.x =</span> <span class="fu">element_blank</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="hw3_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" alt="Heatmap showing climate risk exposure percentages across eight racial/ethnic groups in California. Asian, Black or African American, and Some Other Race populations show the highest percentages in Very High risk counties, while White and Two or More Races show lower exposure to Very High risk." width="672"></p>
+<p><img src="hw3_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" alt="Heatmap showing climate risk exposure percentages across eight racial/ethnic groups in California. Asian and Black or African American show the highest percentages in Very High risk counties, while White and Native Hawaiian and Other Pacific Islander show lower exposure to Very High risk." width="672"></p>
 </figure>
 </div>
 </div>
@@ -263,7 +263,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Is there anything you wanted to implement, but didn’t know how? If so, please describe.</strong></li>
 </ol>
 <p>I wanted to add transparency or color intensity within each tile to represent the percentage values, so higher percentages would appear more saturated and lower percentages more faded, making it easier to spot patterns without reading every number.</p>
-<p>.</p>
 </section>
 
 </main>
